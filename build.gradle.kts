@@ -1,34 +1,27 @@
 plugins {
-    `java-library`
-    alias(libs.plugins.jcommon)
-    alias(libs.plugins.bundler)
+    alias(libs.plugins.paperPlugin)
 }
 
 group = "net.okocraft.biomelocations"
 version = "1.4"
 
-val apiVersion = "1.21"
-
-jcommon {
-    javaVersion = JavaVersion.VERSION_25
-
-    setupPaperRepository()
-
-    commonDependencies {
-        compileOnly(libs.configurate.yaml)
-        compileOnly(libs.paper.api)
-
-        implementation(libs.codec4j.io.gson) {
-            exclude("com.google.code.gson", "gson")
-        }
-        implementation(libs.codec4j.io.gzip)
-        implementation(libs.mcmsgdef)
-    }
+repositories {
+    mavenCentral()
 }
 
-bundler {
-    copyToRootBuildDirectory("BiomeLocations-${project.version}")
-    replacePluginVersionForPaper(project.version, apiVersion)
+paperPlugin {
+    paper(libs.paper.api)
+    jarName = "BiomeLocations-${project.version}"
+}
+
+dependencies {
+    compileOnly(libs.configurate.yaml)
+
+    implementation(libs.codec4j.io.gson) {
+        exclude("com.google.code.gson", "gson")
+    }
+    implementation(libs.codec4j.io.gzip)
+    implementation(libs.mcmsgdef)
 }
 
 tasks.shadowJar {
