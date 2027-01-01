@@ -2,5 +2,6 @@ name: BiomeLocations
 api-version: '${minecraftVersion}'
 version: '${projectVersion}'
 main: net.okocraft.biomelocations.BiomeLocationsPlugin
+loader: net.okocraft.biomelocations.BiomeLocationsLoader
 author: Siroshun09
 folia-supported: true
